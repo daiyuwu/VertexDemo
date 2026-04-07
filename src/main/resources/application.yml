@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: vertex-search
+
+server:
+  port: 8080
+
+vertex:
+  project-id: ${VERTEX_PROJECT_ID}
+  engine-id: ${VERTEX_ENGINE_ID}
