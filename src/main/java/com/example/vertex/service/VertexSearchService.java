@@ -23,7 +23,7 @@ public class VertexSearchService {
     @Value("${vertex.engine-id}")
     private String ENGINE_ID;
 
-    public String searchSummary(String query) throws IOException {
+    public String search(String query) throws IOException {
 
         // test--
         VertexSearchServiceInstaller installer = new VertexSearchServiceInstaller();
@@ -37,9 +37,13 @@ public class VertexSearchService {
 //                .setEndpoint(endpoint)
 //                .build();
 
-        String servingConfig = String.format(
-                "projects/%s/locations/%s/collections/default_collection/engines/%s/servingConfigs/default_search",
-                PROJECT_ID, LOCATION, ENGINE_ID
+//        String servingConfig = String.format(
+//                "projects/%s/locations/%s/collections/default_collection/engines/%s/servingConfigs/default_search",
+//                PROJECT_ID, LOCATION, ENGINE_ID
+//        );
+
+        String servingConfig = ServingConfigName.formatProjectLocationCollectionEngineServingConfigName(
+                PROJECT_ID, LOCATION, "default_collection", ENGINE_ID, "default_search"
         );
 
         try (SearchServiceClient client = SearchServiceClient.create()) {
